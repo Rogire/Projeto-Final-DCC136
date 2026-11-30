@@ -15,7 +15,7 @@ class test_algorithm{
         }
         
         template<typename K>
-        double static test(algorithms<K> func, int n=1){
+        double static test(K func, int n=1){
             std::vector<double>* measures;
             for(int i{0};i<n;i++)
             {

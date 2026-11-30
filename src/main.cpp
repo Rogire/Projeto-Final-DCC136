@@ -7,11 +7,11 @@
 
 int main(int argc, char** argv){
     std::vector<hub*> hubs = {
-        new hub(false, 1, std::vector<int>{1,0}),
-        new hub(false, 1, std::vector<int>{2,4}),
-        new hub(true, 2, std::vector<int>{1,3}),
-        new hub(false, 3, std::vector<int>{4,2}),
-        new hub(false, 4, std::vector<int>{0,3}),
+        new hub{false, 1, std::vector<int>{1,0}},
+        new hub{false, 1, std::vector<int>{2,4}},
+        new hub{true, 2, std::vector<int>{1,3}},
+        new hub{false, 3, std::vector<int>{4,2}},
+        new hub{false, 4, std::vector<int>{0,3}},
     };
     
     DE de(hubs);    

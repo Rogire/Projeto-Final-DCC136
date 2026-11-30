@@ -13,7 +13,6 @@ typedef struct hub{
     bool active;
     int index;
     std::vector<int> conection;
-    hub(bool active, int index, std::vector<int> conection);
 } hub;
 
 #endif

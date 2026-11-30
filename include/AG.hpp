@@ -1,6 +1,7 @@
 #ifndef AG_H
 #define AG_H
 
+#include <iostream>
 #include "algorithms.hpp"
 #include "hub.h"
 
