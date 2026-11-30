@@ -1,18 +1,21 @@
 #ifndef DE_H
 #define DE_H
 
+#include "algorithms.hpp"
 #include "hub.h"
 
-class DE{
+class DE : public algorithms<std::vector<hub*>>{
     public:
-        DE(hub* Si){this->s=Si;};
+        //explicit força a definição do construtor da classe para herdar de algorithms
+        // sem conversões implícitas
+        explicit DE(std::vector<hub*> Si): algorithms<std::vector<hub*>>(Si), s(Si){};
 
         void solve(){
             
         }
         
     private:
-        hub* s;
+        std::vector<hub*> s;
 };
 
 #endif

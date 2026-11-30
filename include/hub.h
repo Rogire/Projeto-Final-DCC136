@@ -1,16 +1,19 @@
 /*
- * Estrutura usada pra representar o problema, 
- * index: é o índice, nome do hub
- * conection: a lista de hubs os quais se conecta
- * active: indica se é um hub ativo ou não
+ * The structure used for representing the problem 
+ * index: the index, hub name
+ * conection: list of hubs that's connected to
+ * active: show if it's active or not
  */
+
 #ifndef HUB
 #define HUB
+#include <vector>
 
 typedef struct hub{
     bool active;
     int index;
-    int* conection;
+    std::vector<int> conection;
+    hub(bool active, int index, std::vector<int> conection);
 } hub;
 
 #endif

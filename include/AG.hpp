@@ -1,17 +1,20 @@
 #ifndef AG_H
 #define AG_H
+
+#include "algorithms.hpp"
 #include "hub.h"
 
-class AG{
+using namespace std;
+
+class AG: algorithms<vector<vector<hub*>>> {
     public:
-        AG(hub** Si){this->Si=Si;};
-        void solve(){
-
-        }
+        explicit AG(vector<vector<hub*>> SubS): algorithms<vector<vector<hub*>>>(SubS){};
+        void solve();
+        vector<vector<hub*>> generate_pop();
+        
     private:
-        hub* s;
-        hub** Si;
-
+        vector<hub*> sol;
+        vector<vector<hub*>> SubS;
 };
 
 #endif
