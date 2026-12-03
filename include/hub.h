@@ -1,18 +1,9 @@
-/*
- * The structure used for representing the problem 
- * index: the index, hub name
- * conection: list of hubs that's connected to
- * active: show if it's active or not
- */
+#ifndef HUB_H
+#define HUB_H
+#include "include_headers.hpp"
 
-#ifndef HUB
-#define HUB
-#include <vector>
-
-typedef struct hub{
-    bool active;
-    int index;
-    std::vector<int> conection;
-} hub;
-
+typedef struct{
+    int value;
+    std::vector<int> connections;
+}Hub;
 #endif

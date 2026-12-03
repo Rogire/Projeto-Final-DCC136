@@ -20,6 +20,8 @@ set(SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/AG.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/DE.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/FOeval.cpp
+    
 )
 
 file(GLOB HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/include/*.h
@@ -38,7 +40,6 @@ else()
     target_compile_options(${PROJECT_NAME} PRIVATE
         -Wall -Wextra -Wpedantic -Wshadow -Wconversion
     )
-    # Sanitizers ajudam a achar acesso inválido em hub::conection (int*)
     target_compile_options(${PROJECT_NAME} PRIVATE
         $<$<CONFIG:Debug>:-g -O0 -fsanitize=address,undefined>
     )

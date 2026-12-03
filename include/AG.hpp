@@ -1,21 +1,18 @@
 #ifndef AG_H
 #define AG_H
 
-#include <iostream>
-#include "algorithms.hpp"
-#include "hub.h"
+#include "include_headers.hpp"
+#include "metaheuristic.hpp"
 
 using namespace std;
-
-class AG: algorithms<vector<vector<hub*>>> {
+class AG: public Metaheuristic {
     public:
-        explicit AG(vector<vector<hub*>> SubS): algorithms<vector<vector<hub*>>>(SubS){};
         void solve();
-        vector<vector<hub*>> generate_pop();
-        
-    private:
-        vector<hub*> sol;
-        vector<vector<hub*>> SubS;
+        //Operators
+        Solution crossover(Solution p1, Solution p2);
+        //Structures
+        Population initial_subpop;
+        Solution solution;
 };
 
 #endif

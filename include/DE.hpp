@@ -1,19 +1,18 @@
 #ifndef DE_H
 #define DE_H
 
-#include <iostream>
-#include "algorithms.hpp"
-#include "hub.h"
+#include "Instance.h"
+#include "include_headers.hpp"
+#include "metaheuristic.hpp"
 
-class DE : public algorithms<std::vector<hub*>>{
+class DE : public Metaheuristic{
     public:
-        //explicit força a definição do construtor da classe para herdar de algorithms
-        // sem conversões implícitas
-        explicit DE(std::vector<hub*> Si): algorithms<std::vector<hub*>>(Si), s(Si){};
-        void solve();
-        
-    private:
-        std::vector<hub*> s;
+        void solve(const Instance& instances);
+        //operators
+        void mutate(const Population& Pop);
+        //structures
+        Population generation;
+        Solution mutation;
 };
 
 #endif

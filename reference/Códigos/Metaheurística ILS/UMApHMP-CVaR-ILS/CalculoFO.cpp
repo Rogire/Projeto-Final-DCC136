@@ -39,6 +39,7 @@ double floyd2hubs(int n, int p, double alpha, int* s, int w, const Cenario cen[]
 			c[s[i]][s[j]]=cen[w].custo[s[i]][s[j]];
 		}	
 	}
+	
  	for(int k=0 ; k < p ; k++){
 		for (int l=0; l<n; l++){
 			d[s[k]][s[l]]=inf;
