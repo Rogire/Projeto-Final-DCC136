@@ -1,7 +1,7 @@
 #ifndef METAHEURISTC_H
 #define METAHEURISTC_H
 #include "Instance.h"
-#include "include_headers.hpp"
+#include "include_headers.h"
 
 struct Result{
   Solution bestSolution;

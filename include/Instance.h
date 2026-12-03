@@ -1,9 +1,7 @@
 #ifndef INSTANCE_H
 #define INSTANCE_H
 
-#include "include_headers.hpp"
-#include <fstream>
-#include <vector>
+#include "include_headers.h"
 
 struct Matrix{
     int n;

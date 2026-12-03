@@ -1,3 +1,4 @@
+# Enunciado do trabalho
 ## Projeto final DCC136 - Implementação de Metaheurísticas
 
 O presente documento detalha as exigências para o desenvolvimento e implementação de uma metaheurística aplicada à resolução de problemas de otimização. O trabalho é destinado a ser realizado em grupos de três alunos, seguindo um ciclo que envolve planejamento (projeto), implementação e avaliação experimental rigorosa.
@@ -12,7 +13,7 @@ Desenvolver e implementar uma **metaheurística** para resolver um problema espe
 ### 2. Etapas do Trabalho (Fases)
 O trabalho é dividido em duas entregas principais: um projeto inicial focado no planejamento e outro na implementação completa com avaliação experimental.
 
-#### Fase A: Primeira Entrega – Projeto do Trabalho (Prazo: 23/11/2026)
+#### Fase A: Primeira Entrega – Projeto do Trabalho (Prazo: 23/11/2026) (Concluído)
 Esta fase exige a elaboração de um **projeto** detalhado, sem necessidade da implementação final ou resultados experimentais neste momento. O foco é na consistência e viabilidade metodológica.
 
 *   **Descrição Detalhada do Projeto (Apresentação em Slides):** Deve cobrir os seguintes tópicos:
@@ -26,7 +27,7 @@ Esta fase exige a elaboração de um **projeto** detalhado, sem necessidade da i
         *   Estratégia inicialização ($\rightarrow$ se aplicável) e tratamento rigoroso das restrições do problema.
     5.  **Projeto dos Experimentos:** Planejamento de todas as instâncias disponíveis (quantidades, características), fontes/links para acesso às instâncias, planejamento da quantidade de execuções com diferentes sementes aleatórias (*seeds*). Definição das métricas que serão usadas para avaliar o desempenho.
 
-#### Fase B: Entrega Final – Implementação e Avaliação Experimental (Prazo: 07/12/2026)
+#### Fase B: Entrega Final – Implementação e Avaliação Experimental (Prazo: 07/12/2026) (Etapa atual)
 Esta fase exige a entrega da implementação funcional, dos resultados experimentais detalhados e uma análise crítica robusta. Esta é composta por seis etapas obrigatórias:
 
 1.  **Modelagem e Representação:** Implementar computacionalmente o modelo do problema, definir a função objetivo e os mecanismos de avaliação das soluções viáveis.

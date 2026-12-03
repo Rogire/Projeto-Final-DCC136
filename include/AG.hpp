@@ -1,7 +1,7 @@
 #ifndef AG_H
 #define AG_H
 
-#include "include_headers.hpp"
+#include "include_headers.h"
 #include "metaheuristic.hpp"
 
 using namespace std;

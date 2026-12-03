@@ -1,7 +1,7 @@
 #ifndef FOEVAL_H
 #define FOEVAL_H
+#include "include_headers.h"
 #include "Instance.h"
-#include "include_headers.hpp"
 
 class FOeval{
     public:
@@ -11,9 +11,9 @@ class FOeval{
         double gap(double value, double bks);
         long evaluations()const {return evaluationCount;};
         void reset();
+        
     private:
         long evaluationCount=0;
-
         Matrix floydTwoHubs(const std::vector<int>& s, const Instance& inst, const Scenario& scenario) const;
         double cvar(std::vector<double> custos, std::vector<double> probs, double beta) const;
         double totalCostForScenario(const Matrix& CM, const Scenario& , const std::vector<int>& s) const;

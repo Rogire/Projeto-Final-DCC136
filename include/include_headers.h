@@ -6,6 +6,8 @@
 #include <iostream>
 #include <algorithm>
 #include <numeric>
+#include <fstream>
+#include <stdexcept>
 
 using Solution = std::vector<int>;
 using Population = std::vector<Solution>;
