@@ -2,7 +2,6 @@
 #define DE_H
 
 #include "Instance.h"
-#include "include_headers.h"
 #include "metaheuristic.hpp"
 <<<<<<< HEAD
 #include "FOeval.hpp"
@@ -38,7 +37,7 @@ class DE : public Metaheuristic{
 
 class DE : public Metaheuristic{
     public:
-        void solve(const Instance& instances);
+        Result solve(const Instance& inst, unsigned seed);
         //operators
         void mutate(const Population& Pop);
         //structures

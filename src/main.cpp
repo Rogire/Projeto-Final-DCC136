@@ -1,5 +1,11 @@
-#include "../include/include_local.h"
+#include "../include/Instance.h"
+#include "../include/tests.hpp"
+#include "../include/FOeval.hpp"
+
+#include <numeric>
 #include <iostream>
+#include <string>
+
 #define INSTANCES_PATH "instances/"
 
 void run(const Solution& sol, const Instance& inst){
@@ -59,7 +65,7 @@ int main(int argc, char** argv) {
 
     std::cout << "Iniciando teste da instância\n";
 
-    if(!inst.loadStochasticFile(inst,string(INSTANCES_PATH)+"/CAB-High10.txt", /*n=*/25, /*nc=*/10)){
+    if(!inst.loadStochasticFile(inst,std::string(INSTANCES_PATH)+"/CAB-High10.txt", /*n=*/25, /*nc=*/10)){
         std::cout << "Falha ao carregar arquivo.\n";
         exit(-1);
     }
