@@ -1,7 +1,11 @@
 #include "../include/FOeval.hpp"
+
 #define INF 10e10
 
-double  FOeval::evaluate(const std::vector<int>& s, const Instance& inst){
+#include <numeric>
+#include <algorithm>
+
+double FOeval::evaluate(const std::vector<int>& s, const Instance& inst){
     std::vector<double> scenarioCosts; 
     std::vector<double> probs;    
     scenarioCosts.reserve(inst.scenarios.size());
@@ -122,4 +126,15 @@ double FOeval::totalCostForScenario(const Matrix& CM, const Scenario& scenario, 
     return soma;
 };
 
-
+std::pair<Solution,double> FOeval::get_best_solution(const Population& pop, const Instance& inst){
+    Solution best = pop[0];
+    double best_cost = evaluate(best, inst);
+    for(size_t i{1};i<pop.size();++i){
+        double cost = evaluate(pop[i], inst);
+        if(cost < best_cost){
+            best_cost = cost;
+            best = pop[i];
+        }
+    }
+    return {best, best_cost};
+}

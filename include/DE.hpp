@@ -3,9 +3,12 @@
 
 #include "Instance.h"
 #include "metaheuristic.hpp"
-<<<<<<< HEAD
+
 #include "FOeval.hpp"
+
+#include <cstddef>
 #include <random>
+
 
 class DE : public Metaheuristic{
     public:
@@ -26,24 +29,10 @@ class DE : public Metaheuristic{
         std::mt19937 rng;
 
         void initialPopulation(const Instance& inst);
-        std::vector<double> mutate(int i);
+        std::vector<double> mutate(size_t i);
         std::vector<double> crossover(const std::vector<double>& x, const std::vector<double>& v);
         Solution decode(const std::vector<double>& x) const;
-        void evaluate(int i, const std::vector<double>& x, const Instance& inst);
+        void evaluate(size_t i, const std::vector<double>& x, const Instance& inst);
 };
 
 #endif
-=======
-
-class DE : public Metaheuristic{
-    public:
-        Result solve(const Instance& inst, unsigned seed);
-        //operators
-        void mutate(const Population& Pop);
-        //structures
-        Population generation;
-        Solution mutation;
-};
-
-#endif
->>>>>>> b62108fbd0aac69fd259e3c3e236655d5a4b561b

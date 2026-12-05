@@ -1,29 +1,29 @@
 #include "../include/tests.hpp"
+#include <chrono>
 
 double tests::mean(const std::vector<double>& vec){
     double sum{0};
-    for(double i : vec)
-        sum+=i;
+    for(double i : vec) sum+=i;
     return sum/static_cast<int>(vec.size());
 }
 
 template <typename K>
-double tests::measure_time(K func, int n){
+double tests::get_mean_time(K meta, const Instance& inst, unsigned seed, int n){
     std::vector<double> measures;
-    for(int i{0};i<n;i++)
-    {
-        auto start = std::chrono::steady_clock::now();
-        func.solve();
-        auto end = std::chrono::steady_clock::now();    
-        double time = std::chrono::duration_cast<std::chrono::seconds>(end - start).count();
-        measures.push_back(time);
-    }
-    
+    for(int i{0};i<n;i++)   measures.push_back(measure_time(meta, inst, seed));
     return mean(measures);
 }
 
+template <typename K>
+double tests::measure_time(K meta, const Instance& inst, unsigned seed){
+    auto start = std::chrono::steady_clock::now();
+    meta.solve(inst, seed);
+    auto end = std::chrono::steady_clock::now();    
+   return std::chrono::duration_cast<std::chrono::seconds>(end - start).count();
+}
+
 void tests::visualize_solution(const Solution& s,const Instance& inst,bool imprimirBase1) {
-    if(static_cast<int>(s.size()) != inst.n) {
+    if(s.size() != inst.n) {
         throw std::invalid_argument(
             "A solução deve conter exatamente n posições."
         );

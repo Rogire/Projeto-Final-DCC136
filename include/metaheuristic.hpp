@@ -3,12 +3,6 @@
 
 #include "common_types.h"
 #include "Instance.h"
-struct Result{
-  Solution bestSolution;
-  double bestCost;
-  long evaluations;
-  double timeSeconds;
-};
 
 class Metaheuristic {
 public:

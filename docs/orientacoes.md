@@ -6,8 +6,16 @@
 5. Depois de K gerações as M melhores soluções são repassadas como uma sobpopulação inicial para a busca local
 
 # AG:
-1. Cria subpopulação entorno da subpopulação inicial vinda do DE 
-2. Selecionando pais da mesma vizinhança o cruzamento identifica hubs iguais neles, e os mantém para a próxima geração. Os restantes necessários para completar o total p são escolhidos dentre o retorno da função g(t) utilizada pelo artigo de referência de acordo com um fator alpha
-3. É feita uma alteração na solução, trocando um nó hub por um não hub
-4. O processo se repete por poucas iterações para intensificar a busca no entorno das melhores soluções
-  - São aceitas apenas as soluções que minimizem o valor da função objetivo
+1. Receber as M melhores soluções do DE.
+2. Criar uma população inicial baseada nessas soluções.
+3. Avaliar a população inicial.
+4. Para cada geração:
+   a. Selecionar dois pais por torneio, ranking ou vizinhança controlada.
+   b. Realizar cruzamento preservando os hubs comuns.
+   c. Completar os hubs faltantes com candidatos dos pais e/ou g(t).
+   d. Reparar a solução para garantir exatamente p hubs distintos.
+   e. Aplicar mutação com probabilidade definida, trocando hub por não hub.
+   f. Avaliar o filho.
+   g. Substituir um indivíduo da população, preferencialmente o pior, se o filho for melhor.
+   h. Preservar a melhor solução encontrada.
+5. Retornar a melhor solução.
