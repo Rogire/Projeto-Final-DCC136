@@ -1,6 +1,8 @@
 #ifndef TESTS_H
 #define TESTS_H
-#include "include_headers.h"
+
+#include<vector>
+#include "common_types.h"
 #include "Instance.h"
 
 class tests{
