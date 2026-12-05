@@ -1,0 +1,125 @@
+#include "../include/FOeval.hpp"
+#define INF 10e10
+
+double  FOeval::evaluate(const std::vector<int>& s, const Instance& inst){
+    std::vector<double> scenarioCosts; 
+    std::vector<double> probs;    
+    scenarioCosts.reserve(inst.scenarios.size());
+    probs.reserve(inst.scenarios.size());
+    
+    for(const Scenario& scenario: inst.scenarios) 
+    {
+        Matrix CM = floydTwoHubs(s, inst, scenario);
+        double cost = totalCostForScenario(CM, scenario, s);
+        scenarioCosts.push_back(cost);
+        probs.push_back(scenario.prob);
+    }
+    ++this->evaluationCount;
+    return cvar(scenarioCosts, probs, inst.beta);
+}
+
+
+double FOeval::greedyScore(int t, const Instance& inst){
+    double score = 0.0;
+    for(const Scenario& scenario : inst.scenarios){
+        for(int j=0; j<inst.n; ++j)
+            score += scenario.cost.at(t,j)*scenario.flow.at(t,j);
+    }
+    
+    return score;
+}
+
+double FOeval::gap(double value, double bks){
+    if(bks==0) return 0.0;
+    return ((value-bks)/bks)*100;
+}
+
+double FOeval::cvar(std::vector<double> c, std::vector<double> probs,double beta) const{
+    int size = (int)c.size();
+    if(size == 0) return 0.0;
+
+    std::vector<int> idx(size);
+    std::iota(idx.begin(), idx.end(),0);
+    std::sort(idx.begin(), idx.end(),[&](int a, int b){return c[a] < c[b]; });
+    std::vector<double> cSorted(size), pSorted(size);
+    for(int i=0; i<size; ++i){
+        cSorted[i] = c[idx[i]];
+        pSorted[i]=probs[idx[i]];
+    }
+    double soma = 0.0;
+    int kb=0;
+    while(kb < size && soma  + 1e-12 < beta){
+        soma += pSorted[kb];
+        ++kb;
+    }
+    if(kb == 0) kb=1;
+    --kb;
+
+    double var = cSorted[kb];
+    double cvarVal = (soma-beta)*var;
+    for(int j=kb+1; j<size; ++j)
+        cvarVal += pSorted[j] *cSorted[j];
+    if(1.0 - beta > 1e12)
+        cvarVal /= (1.0 - beta);
+
+    return cvarVal;
+};
+
+Matrix FOeval::floydTwoHubs(
+    const std::vector<int>& s, 
+    const Instance& inst, 
+    const Scenario& scenario
+    ) const{
+    int n = inst.n;
+    int p = inst.p;
+    double alpha = inst.alpha;
+    
+    Matrix c(n);
+
+    for(int i=0; i<n; ++i)
+        for(int j=0; j<n; ++j)
+            c.at(s[i],s[j]) = INF;
+            
+   	for(int i=0 ; i < p ; ++i){
+		for (int j=0; j<n; ++j){
+			c.at(s[i],s[j])=scenario.cost.at(s[i],s[j]);
+		}
+	}
+    
+    Matrix d(n);
+    for(int i=0; i<n; ++i)
+        for(int j=0; j<n; ++j)
+            d.at(s[i],s[j]) = INF;
+            
+   	for(int k=0 ; k < p ; ++k){
+		for (int l=0; l<n; ++l)
+		    for(int m=0; m<p;++m)
+		    {
+				double cand = alpha * c.at(s[k],s[m]) + c.at(s[m],s[l]);
+				if(cand < d.at(s[k],s[l]))
+				    d.at(s[k],s[l]) = cand;
+			}
+	}
+    Matrix CM(n);
+    for(int i = 0; i < n; ++i)
+        for(int j = 0; j < n; ++j) {
+            CM.at(i, j) = INF;
+            for(int k = 0; k < p; ++k) {
+                double cand = c.at(s[i], s[k]) + d.at(s[k], s[j]);
+                if (cand < CM.at(s[i], s[j]))
+                    CM.at(s[i], s[j]) = cand;
+            }
+        }
+    return CM;
+};
+double FOeval::totalCostForScenario(const Matrix& CM, const Scenario& scenario, const std::vector<int>& s) const{
+    double soma = 0.0;
+    int n = CM.n;
+    for(int i=0; i<n; i++)
+        for(int j=0; j<n; ++j)
+            soma += CM.at(s[i],s[j])*scenario.flow.at(s[i], s[j]);
+
+    return soma;
+};
+
+

@@ -4,6 +4,7 @@
 #include "Instance.h"
 #include "include_headers.h"
 #include "metaheuristic.hpp"
+<<<<<<< HEAD
 #include "FOeval.hpp"
 #include <random>
 
@@ -33,3 +34,17 @@ class DE : public Metaheuristic{
 };
 
 #endif
+=======
+
+class DE : public Metaheuristic{
+    public:
+        void solve(const Instance& instances);
+        //operators
+        void mutate(const Population& Pop);
+        //structures
+        Population generation;
+        Solution mutation;
+};
+
+#endif
+>>>>>>> b62108fbd0aac69fd259e3c3e236655d5a4b561b

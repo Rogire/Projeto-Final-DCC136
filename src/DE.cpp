@@ -1,4 +1,5 @@
 #include "../include/DE.hpp"
+<<<<<<< HEAD
 #include <limits>
 
 DE::DE(int np, int gens, double f, double cr)
@@ -114,3 +115,9 @@ Population DE::elite(int m) const{
         out.push_back(decode(pop[idx[k]]));
     return out;
 }
+=======
+
+void DE::solve(const Instance& inst){
+    std::cout<<"Todo";
+}
+>>>>>>> b62108fbd0aac69fd259e3c3e236655d5a4b561b
