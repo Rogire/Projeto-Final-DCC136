@@ -4,9 +4,8 @@
 #include "common_types.h"
 #include "metaheuristic.hpp"
 #include "Instance.h"
-
+#include "FOeval.hpp"
 #include <random>
-#include <vector>
 
 class FOeval;
 

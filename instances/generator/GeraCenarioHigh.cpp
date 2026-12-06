@@ -28,7 +28,7 @@ int main(int argc, char* argv[]) {
 		vector<vector<double > > catual(n, vector<double>(n)); //  Custos por enviar uma unidade de demanda entre os nós i e j no cenário atual
 		vector<vector<double > > watual(n, vector<double>(n)); // Quantidade de demanda a ser enviada entre os nós i e j no cenário atual
 
-		for (int i = 0; i < n; i++) {   //Coletar custos 
+		for (int i = 0; i < n; i++) {   //Coletar custos
 			for (int j = 0; j < n; j++) {
 				arq >> c[i][j];
 			}
@@ -49,7 +49,7 @@ int main(int argc, char* argv[]) {
 		FILE* re;
 		re = fopen("CAB-High10.txt", "w+"); //exemplo de saída para CAB com 10 cenários
 
-		
+
 		std::uniform_real_distribution<double> dis(min, max);
 
 

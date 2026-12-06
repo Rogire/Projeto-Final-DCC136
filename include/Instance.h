@@ -1,6 +1,7 @@
 #ifndef INSTANCE_H
 #define INSTANCE_H
 
+#include <cstddef>
 #include <vector>
 #include <string>
 #include <fstream>
@@ -45,9 +46,15 @@ struct Instance {
     double alpha=0.0;
     double beta=0.0;
     std::vector<Scenario> scenarios;
-
     
     Instance(const std::string& name): name(name){};
+    Instance(const std::string& name,
+        const int& p,
+        const double& alpha,
+        const double& beta,
+        const size_t& n=0
+    ): name(name), n(n), p(p), alpha(alpha), beta(beta){};
+    
     Instance() = default;
     bool loadFile(const std::string& path){
         std::ifstream arq(path);
@@ -66,11 +73,10 @@ struct Instance {
         scenarios.push_back(s);
         return true;
     }
-    bool loadStochasticFile(Instance& inst, const std::string& path, size_t nc, size_t nNodes){
+    bool loadStochasticFile(Instance& inst, const std::string& path, size_t nc, size_t n){
         std::ifstream arq(path);
         if(!arq.is_open()) return false;
-
-        this->n=nNodes;
+        
         std::cout << "Lendo instancia com n=" << n
                   << " e " << nc << " cenarios...\n";
         inst.scenarios.clear();

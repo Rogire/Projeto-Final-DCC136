@@ -1,27 +1,7 @@
 #include "../include/tests.hpp"
-#include <chrono>
-
-double tests::mean(const std::vector<double>& vec){
-    double sum{0};
-    for(double i : vec) sum+=i;
-    return sum/static_cast<int>(vec.size());
-}
-
-template <typename K>
-double tests::get_mean_time(K meta, const Instance& inst, unsigned seed, int n){
-    std::vector<double> measures;
-    for(int i{0};i<n;i++)   measures.push_back(measure_time(meta, inst, seed));
-    return mean(measures);
-}
-
-template <typename K>
-double tests::measure_time(K meta, const Instance& inst, unsigned seed){
-    auto start = std::chrono::steady_clock::now();
-    meta.solve(inst, seed);
-    auto end = std::chrono::steady_clock::now();    
-   return std::chrono::duration_cast<std::chrono::seconds>(end - start).count();
-}
-
+#include <cstddef>
+#include <filesystem>
+using namespace std;
 void tests::visualize_solution(const Solution& s,const Instance& inst,bool imprimirBase1) {
     if(s.size() != inst.n) {
         throw std::invalid_argument(
@@ -104,4 +84,171 @@ bool tests::validate(const Solution &s, const Instance &inst){
     }
     
     return true;
+}
+
+vector<pair<string, int>> tests::getInstanceFiles(const string& dirPath) {
+    vector<pair<string, int>> instances;
+    
+    const std::regex pattern(R"(^(CAB|TR)-(High|Low)(\d+)\.txt$)");
+    
+    for (const auto& entry : filesystem::directory_iterator(dirPath)) {
+        if (!entry.is_regular_file()) continue;
+        
+        std::string filename = entry.path().filename().string();
+        std::smatch match;
+        
+        if (std::regex_match(filename, match, pattern)) {
+            int numCenarios = std::stoi(match[3].str());
+            instances.emplace_back(filename, numCenarios);
+        } else {
+            std::cerr << "[AVISO] Arquivo ignorado (padrão inválido): " << filename << "\n";
+        }
+    }
+    
+    return instances;
+}
+
+Test_Sequence tests::load_test_sequence(const std::string& path){
+    Test_Sequence test_sequence;
+    auto instance_files = getInstanceFiles(path);
+    
+    for (const auto& [filename, numCenarios] : instance_files) {
+        Instance inst(filename, 5, 0.4, 0.8, (const size_t)numCenarios);
+        if (!inst.loadStochasticFile(inst, path + "/" + filename, (const size_t)numCenarios,10)) {
+            std::cerr << "[ERRO] Falha ao carregar arquivo: " << filename << "\n";
+            continue;
+        }
+        test_sequence.push_back(inst);
+    }
+    
+    return test_sequence;    
+}
+
+void tests::run_tests(int n) {
+    std::string samples_dir = "instances/samples";
+    std::string dirPath = std::filesystem::absolute(samples_dir).string();
+    if (!std::filesystem::exists(samples_dir) || !std::filesystem::is_directory(samples_dir)) {
+        std::cerr << "[ERRO] Diretório de amostras não encontrado: " << samples_dir << "\n";
+        return;
+    }
+    
+    Test_Sequence test_sequence = tests::load_test_sequence(samples_dir);
+    for (const auto& inst : test_sequence) {
+        for(int i{0}; i < n; ++i) {
+            std::cout << "Executando metaheurísticas para a instância: " << inst.name << ", execução " << (i + 1) << "/" << n << "\n";
+            tests::run(inst, 42, true); 
+        }
+    }
+}
+void tests::test(const Solution& sol, const Instance& inst){
+    if(!tests::validate(sol, inst))
+    {
+        std::cerr<<"Solução inviável";
+        exit(-1);
+    }
+
+    tests::visualize_solution(sol, inst);
+
+    FOeval ev;
+    double fo = ev.evaluate(sol, inst);
+    std::cout << "Função Objetivo \n";
+    std::cout << "FO = " << fo << "\n";
+}
+
+void tests::run(const Instance& inst, unsigned seed, bool write){
+    DE de;
+    Result r = de.solve(inst, seed);
+    Population pop = de.getPopulation();
+
+    AG ag(pop,(int)inst.n*0.5,200);
+    Result r2 = ag.solve(inst, seed);
+
+    std::cout << "DE: avaliações = " << r.evaluations << ", tempo = " << r.timeSeconds << "s\n";
+    std::cout << "AG: avaliações = " << r2.evaluations << ", tempo = " << r2.timeSeconds << "s\n";
+
+    std::cout<<"Solução DE:\n";
+    test(r.bestSolution, inst);
+    std::cout<<"Solução AG:\n";
+    test(r2.bestSolution, inst);
+
+    if(write)
+    {
+        write_results("DE",r, inst);
+        write_results("AG",r2, inst);
+    }
+}
+
+void tests::write_results(const string& alg,const Result& r, const Instance& inst) {
+    std::string OUTPUT_DIR = "tests/outputs";
+    
+    if (!std::filesystem::exists(OUTPUT_DIR)) {
+        std::filesystem::create_directories(OUTPUT_DIR);
+    }
+
+    std::string csv_path = OUTPUT_DIR + "/" + inst.name + "_results.csv";
+    
+    bool file_exists = std::filesystem::exists(csv_path);
+    std::ofstream out(csv_path, std::ios::app);
+    
+    if (!out.is_open()) {
+        std::cerr << "[ERRO] Não foi possível abrir arquivo: " << csv_path << "\n";
+        return;
+    }
+
+    if (!file_exists) {
+        out << "instancia,alg,n,p,alpha,beta,cenarios,avaliacoes,tempo_s,melhor_custo\n";
+    }
+
+    out << inst.name << ","
+        << alg << ","
+        << inst.n << ","
+        << inst.p << ","
+        << std::fixed << std::setprecision(4) << inst.alpha << ","
+        << std::fixed << std::setprecision(4) << inst.beta << ","
+        << inst.scenarios.size() << ","
+        << r.evaluations << ","
+        << std::fixed << std::setprecision(6) << r.timeSeconds << ","
+        << std::fixed << std::setprecision(4) << r.bestCost << "\n";
+
+    out.close();
+
+    std::ifstream in(csv_path);
+    if (!in.is_open()) return;
+
+    std::string line;
+    std::getline(in, line);
+
+    double sum_cost = 0.0;
+    double sum_time = 0.0;
+    long sum_evals = 0;
+    int count = 0;
+
+    while (std::getline(in, line)) {
+        if (line.empty()) continue;
+        
+        size_t p1 = line.rfind(',');
+        size_t p2 = line.rfind(',', p1 - 1);
+        size_t p3 = line.rfind(',', p2 - 1);
+
+        try {
+            double cost = std::stod(line.substr(p1 + 1));
+            double time = std::stod(line.substr(p2 + 1, p1 - p2 - 1));
+            long evals  = std::stol(line.substr(p3 + 1, p2 - p3 - 1));
+
+            sum_cost += cost;
+            sum_time += time;
+            sum_evals += evals;
+            ++count;
+        } catch (...) {
+
+        }
+    }
+    in.close();
+
+    if (count > 0) {
+        std::cout << "  [CSV] Média acumulada (" << count << " execuções): "
+                  << "FO=" << std::fixed << std::setprecision(4) << (sum_cost / count)
+                  << " | Tempo=" << std::setprecision(6) << (sum_time / count) << "s"
+                  << " | Avaliações=" << (sum_evals / count) << "\n";
+    }
 }

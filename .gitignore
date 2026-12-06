@@ -67,4 +67,5 @@ vcpkg_installed/
 Testing/
 .cache/
 
-show.txt
+#ouput files
+tests/outputs/*
