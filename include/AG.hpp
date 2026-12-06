@@ -14,9 +14,9 @@ class AG : public Metaheuristic {
 public:
     AG(Population initialSubpop,
        int filterSize,
-       int generations,
-       double mutationProbability,
-       double greedyAlpha)
+       int generations=10,
+       double mutationProbability=0.7,
+       double greedyAlpha=0.5)
         : initial_subpop(std::move(initialSubpop)),
           nfilter(filterSize),
           nits(generations),
@@ -42,6 +42,13 @@ private:
     void buildGreedyOrder(const Instance& inst, FOeval& fo);
     Population selectBest(const Instance& inst, const Population& pop, int n, FOeval& fo);
     Population buildSubpopulation(const Instance& inst, const Population& seeds);
+    double bestCost() const override{
+        return 0.0;
+    }
+    const Solution& bestSolution() const override{
+        static Solution dummy;
+        return dummy;
+    }
 };
 
 #endif

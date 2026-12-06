@@ -2,14 +2,15 @@
 #include "../include/tests.hpp"
 #include "../include/FOeval.hpp"
 #include "../include/DE.hpp"
+#include "../include/AG.hpp"
+#include "common_types.h"
 
-#include <numeric>
 #include <iostream>
 #include <string>
 
 #define INSTANCES_PATH "instances/"
 
-void run(const Solution& sol, const Instance& inst){
+void test(const Solution& sol, const Instance& inst){
     if(!tests::validate(sol, inst))
     {
         std::cerr<<"Solução inviável";
@@ -24,6 +25,24 @@ void run(const Solution& sol, const Instance& inst){
     std::cout << "FO = " << fo << "\n";
 }
 
+void run(const Instance& inst, unsigned seed){
+    DE de;
+    Result r = de.solve(inst, seed);
+    Population pop = de.getPopulation();
+
+    AG ag(pop,(int)inst.n*0.5,200);
+    Result r2 = ag.solve(inst, seed);
+
+    std::cout << "DE: avaliações = " << r.evaluations << ", tempo = " << r.timeSeconds << "s\n";
+    std::cout << "AG: avaliações = " << r2.evaluations << ", tempo = " << r2.timeSeconds << "s\n";
+
+    std::cout<<"Solução DE:\n";
+    test(r.bestSolution, inst);
+    std::cout<<"Solução AG:\n";
+    test(r2.bestSolution, inst);
+    
+}
+
 int main() {
     Instance inst("CAB-High10");
 
@@ -36,10 +55,7 @@ int main() {
         exit(-1);
     }
 
-    DE de;
-    Result r = de.solve(inst, 42);
-    std::cout << "DE: avaliações = " << r.evaluations << ", tempo = " << r.timeSeconds << "s\n";
-    run(r.bestSolution, inst);
-
+    std::cout<<"Executando metaheurísticas:\n";
+    run(inst,42);
     return 0;
 }

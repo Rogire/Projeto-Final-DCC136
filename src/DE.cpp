@@ -23,9 +23,11 @@ Result DE::solve(const Instance& inst, unsigned seed){
     for(int g=0; g<generations; ++g)
         for(size_t i=0; i<(size_t)(popSize); ++i)
             evaluate(i, crossover(pop[i], mutate(i)), inst);
-
+    auto end = std::chrono::steady_clock::now();
     best.evaluations = fo.evaluations();
-    best.timeSeconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+    best.timeSeconds = (double)std::chrono::duration_cast<std::chrono::seconds>(end - start).count();
+
+    update_population();
     return best;
 }
 
@@ -118,4 +120,10 @@ Population DE::elite(int m) const{
     for(size_t k=0; k<(size_t)(m); ++k)
         out.push_back(decode(pop[idx[k]]));
     return out;
+}
+void DE::update_population(){
+    population.clear();
+    population.reserve(pop.size());
+    for(const std::vector<double>& x : pop)
+        population.push_back(decode(x));
 }

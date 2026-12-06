@@ -2,6 +2,7 @@
 #define DE_H
 
 #include "Instance.h"
+#include "common_types.h"
 #include "metaheuristic.hpp"
 
 #include "FOeval.hpp"
@@ -17,12 +18,14 @@ class DE : public Metaheuristic{
         double bestCost() const override {return best.bestCost;};
         const Solution& bestSolution() const override {return best.bestSolution;};
         Population elite(int m) const;
-
+        Population getPopulation() const {return population;};
     private:
         int popSize, generations;
         double F, CR;
         int p=0;
         std::vector<std::vector<double>> pop;
+        Population population;
+        void update_population();
         std::vector<double> cost;
         Result best;
         FOeval fo;
