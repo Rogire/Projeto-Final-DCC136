@@ -25,7 +25,7 @@ Result DE::solve(const Instance& inst, unsigned seed){
             evaluate(i, crossover(pop[i], mutate(i)), inst);
     auto end = std::chrono::steady_clock::now();
     best.evaluations = fo.evaluations();
-    best.timeSeconds = (double)std::chrono::duration_cast<std::chrono::seconds>(end - start).count();
+    best.timeSeconds = std::chrono::duration<double>(end - start).count();
 
     update_population();
     return best;

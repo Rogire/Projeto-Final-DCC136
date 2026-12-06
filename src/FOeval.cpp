@@ -63,8 +63,7 @@ double FOeval::cvar(std::vector<double> c, std::vector<double> probs,double beta
     double cvarVal = (soma-beta)*var;
     for(int j=kb+1; j<size; ++j)
         cvarVal += pSorted[j] *cSorted[j];
-    if(1.0 - beta > 1e12)
-        cvarVal /= (1.0 - beta);
+    cvarVal /= (1.0 - beta);
 
     return cvarVal;
 };
@@ -82,7 +81,7 @@ Matrix FOeval::floydTwoHubs(
 
     for(int i=0; i<n; ++i)
         for(int j=0; j<n; ++j)
-            c.at(s[i],s[j]) = INF;
+            c.at(s[i],s[j]) = (i < p || j < p) ? scenario.cost.at(s[i],s[j]) : (i == j ? 0.0 : INF);
             
    	for(int i=0 ; i < p ; ++i){
 		for (int j=0; j<n; ++j){
@@ -107,7 +106,7 @@ Matrix FOeval::floydTwoHubs(
     Matrix CM(n);
     for(int i = 0; i < n; ++i)
         for(int j = 0; j < n; ++j) {
-            CM.at(i, j) = INF;
+            CM.at(s[i], s[j]) = INF;
             for(int k = 0; k < p; ++k) {
                 double cand = c.at(s[i], s[k]) + d.at(s[k], s[j]);
                 if (cand < CM.at(s[i], s[j]))
