@@ -4,6 +4,7 @@
 #include <limits>
 #include <chrono>
 #include <algorithm>
+#include <numeric>
 
 DE::DE(int np, int gens, double f, double cr)
     : popSize(np), generations(gens), F(f), CR(cr){

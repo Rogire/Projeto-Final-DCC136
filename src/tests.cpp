@@ -113,12 +113,20 @@ Test_Sequence tests::load_test_sequence(const std::string& path){
     auto instance_files = getInstanceFiles(path);
     
     for (const auto& [filename, numCenarios] : instance_files) {
-        Instance inst(filename, 5, 0.4, 0.8, (const size_t)numCenarios);
-        if (!inst.loadStochasticFile(inst, path + "/" + filename, (const size_t)numCenarios,10)) {
+        if (numCenarios == 10) continue;
+        bool tr = filename.rfind("TR", 0) == 0;
+        size_t n = tr ? 81 : 25;
+        // parâmetros do artigo de referência, para ter BKS e calcular o gap
+        Instance inst(filename, tr ? 6 : 5, tr ? 0.9 : 0.4, 0.8, n);
+        if (!inst.loadStochasticFile(inst, path + "/" + filename, (const size_t)numCenarios, n)) {
             std::cerr << "[ERRO] Falha ao carregar arquivo: " << filename << "\n";
             continue;
         }
-        test_sequence.push_back(inst);
+        for (const char* b : {"0.8", "0.9"}) {
+            inst.beta = std::stod(b);
+            inst.name = filename + "_beta" + b;
+            test_sequence.push_back(inst);
+        }
     }
     
     return test_sequence;    
@@ -136,7 +144,7 @@ void tests::run_tests(int n) {
     for (const auto& inst : test_sequence) {
         for(int i{0}; i < n; ++i) {
             std::cout << "Executando metaheurísticas para a instância: " << inst.name << ", execução " << (i + 1) << "/" << n << "\n";
-            tests::run(inst, 42, true); 
+            tests::run(inst, (unsigned)i, true);
         }
     }
 }
@@ -158,9 +166,7 @@ void tests::test(const Solution& sol, const Instance& inst){
 void tests::run(const Instance& inst, unsigned seed, bool write){
     DE de;
     Result r = de.solve(inst, seed);
-    Population pop = de.getPopulation();
-
-    AG ag(pop,(int)inst.n*0.5,200);
+    AG ag(de.elite(5), 10, 200);
     Result r2 = ag.solve(inst, seed);
 
     std::cout << "DE: avaliações = " << r.evaluations << ", tempo = " << r.timeSeconds << "s\n";
