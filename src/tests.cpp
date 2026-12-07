@@ -157,10 +157,13 @@ void tests::run_tests_parallel(int n) {
     if (totalRuns == 0)
         return;
 
-    // Limite simples de concorrência: número de threads disponíveis na CPU.
-    const std::size_t maxConcurrent =
-        std::max<std::size_t>(1, std::thread::hardware_concurrency());
-
+    #if defined(USE_CUDA_FOEVAL) || defined(USE_OPENCL_FOEVAL)
+        const std::size_t maxConcurrent = 1;
+    #else
+        const std::size_t maxConcurrent =
+            std::max<std::size_t>(1, std::thread::hardware_concurrency());
+    #endif
+    
     for (const auto& inst : test_sequence) {
         std::cout << "=== Iniciando testes paralelos da instância: "
                   << inst.name << " ===\n";

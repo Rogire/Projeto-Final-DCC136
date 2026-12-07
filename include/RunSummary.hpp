@@ -8,7 +8,7 @@
 
 namespace RunParallel {
 
-    RunSummary execute_de_ag(const Instance& inst, unsigned seed){
+    inline RunSummary execute_de_ag(const Instance& inst, unsigned seed){
         RunSummary summary;
         summary.seed = seed;
 
@@ -19,7 +19,7 @@ namespace RunParallel {
         return summary;
     }
         
-    void print_run_summary(const RunSummary& summary, const Instance& inst) {
+    inline void print_run_summary(const RunSummary& summary, const Instance& inst) {
         std::cout << "--------------------------------------------------\n";
         std::cout << "Instância: " << inst.name
                   << " | seed = " << summary.seed << "\n";

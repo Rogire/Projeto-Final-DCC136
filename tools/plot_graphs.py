@@ -7,6 +7,7 @@ import seaborn as sns
 from pathlib import Path
 
 FILE = 'ExperimentoProjeto-Final-DCC136.xlsx'
+
 OUT  = Path('../tests/graphs'); OUT.mkdir(exist_ok=True)
 sns.set_theme(style='whitegrid', context='talk')
 plt.rcParams['figure.dpi'] = 120
