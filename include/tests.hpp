@@ -10,6 +10,7 @@
 #include <regex>
 #include <stdexcept>
 #include <iostream>
+
 #include "common_types.h"
 #include "Instance.h"
 
@@ -17,6 +18,8 @@ class tests{
     public:
         static bool validate(const Solution& s, const Instance& inst);
         static void run_tests(int n);
+        static void run_tests_parallel(int n);
+    
         static void visualize_solution(const Solution& s,const Instance& inst,bool imprimirBase1 = true);
         static void visualize_scenarios(const Solution& s,const Instance& inst,bool imprimirBase1 = true);
     private:

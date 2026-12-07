@@ -1,6 +1,12 @@
 #include "../include/tests.hpp"
+#include "RunSummary.hpp"
 #include <cstddef>
 #include <filesystem>
+
+#include <future>
+#include <thread>
+#include <algorithm>
+
 using namespace std;
 void tests::visualize_solution(const Solution& s,const Instance& inst,bool imprimirBase1) {
     if(s.size() != inst.n) {
@@ -131,6 +137,71 @@ Test_Sequence tests::load_test_sequence(const std::string& path){
     
     return test_sequence;    
 }
+
+void tests::run_tests_parallel(int n) {
+    std::string samples_dir = "instances/samples";
+    std::string dirPath = std::filesystem::absolute(samples_dir).string();
+
+    if (!std::filesystem::exists(samples_dir) ||
+        !std::filesystem::is_directory(samples_dir)) {
+        std::cerr << "[ERRO] Diretório de amostras não encontrado: "
+                  << samples_dir << "\n";
+        return;
+    }
+
+    Test_Sequence test_sequence = tests::load_test_sequence(samples_dir);
+
+    const std::size_t totalRuns =
+        static_cast<std::size_t>(std::max(0, n));
+
+    if (totalRuns == 0)
+        return;
+
+    // Limite simples de concorrência: número de threads disponíveis na CPU.
+    const std::size_t maxConcurrent =
+        std::max<std::size_t>(1, std::thread::hardware_concurrency());
+
+    for (const auto& inst : test_sequence) {
+        std::cout << "=== Iniciando testes paralelos da instância: "
+                  << inst.name << " ===\n";
+
+        // Executa em lotes para não criar threads demais.
+        for (std::size_t first = 0;
+             first < totalRuns;
+             first += maxConcurrent) {
+
+            const std::size_t last =
+                std::min(totalRuns, first + maxConcurrent);
+
+            std::vector<std::future<RunSummary>> futures;
+            futures.reserve(last - first);
+
+            // Lança as tarefas DE + AG independentes.
+            for (std::size_t i = first; i < last; ++i) {
+                futures.push_back(
+                    std::async(
+                        std::launch::async,
+                        [&inst, i]() {
+                            return RunParallel::execute_de_ag(
+                                inst,
+                                static_cast<unsigned>(i)
+                            );
+                        }
+                    )
+                );
+            }
+
+            for (auto& future : futures) {
+                RunSummary summary = future.get();
+
+                RunParallel::print_run_summary(summary, inst);
+
+                tests::write_results("DE", summary.de, inst);
+                tests::write_results("AG", summary.ag, inst);
+            }
+        }
+    }
+};
 
 void tests::run_tests(int n) {
     std::string samples_dir = "instances/samples";

@@ -14,4 +14,10 @@ struct Result{
   double timeSeconds;
 };
 
+struct RunSummary{
+    unsigned seed = 0;
+    Result de;
+    Result ag;
+};
+
 #endif
