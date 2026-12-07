@@ -1,44 +1,83 @@
 # Estrutura do projeto
 A estrutura dos diretórios funciona como
 projeto/
+
 ├── build/              # Arquivos de compilação (gerado pelo CMake)
+
 ├── build-cuda/         # Build com aceleração CUDA
+
 ├── build-opencl/       # Build com aceleração OpenCL
+
 ├── docs/               # Documentação teórica
+
 ├── scripts
+
 │   ├── check_gpu_deps.sh # Instalador de dependências para sistemas POSIX (linux/MAC)
+
 │   ├── check_gpu_deps.bat #Instalador de dependências para sistemas windows (principal)
+
 │   └── check_gpu_deps.ps1 #Instalador de dependências para sistemas windows (reserva)
+
 ├── include/            # Headers do projeto
+
 │   ├── AG.hpp
+
 │   ├── DE.hpp
+
 │   ├── FOeval.hpp
+
 │   ├── FOevalGPU.cuh      # Aceleração CUDA
+
 │   ├── FOevalOpenCL.hpp   # Aceleração OpenCL
+
 │   ├── Instance.h
+
 │   ├── Metaheuristic.hpp
+
 │   ├── RunSummary.hpp
+
 │   ├── common_types.h
+
 │   └── tests.hpp
+
 ├── instances/          # Instâncias do problema
+
 │   ├── samples/        # Instâncias estocásticas (CAB, TR)
+
 │   └── generators/     # Geradores de cenários
+
 ├── src/                # Implementações
+
 │   ├── AG.cpp
+
 │   ├── DE.cpp
+
 │   ├── FOeval.cpp
+
 │   ├── FOevalGPU.cu       # Implementação CUDA
+
 │   ├── FOevalOpenCL.cpp   # Implementação OpenCL
+
 │   ├── main.cpp
+
 │   └── tests.cpp
+
 ├── tools/              # Código python para plot dos gráficos
+
 │   ├── get_results.sh  # Script para automatizar execução do código python
+
 │   ├── plot_graphs.py  # Script para plot (resultados são escritos em /tests/graphs)
+
 │   └── ExperimentoProjeto-Final-DCC136.xlsx  # tabela com resultados (precisa ser inserida com esse nome)
+
 ├── tests/              # Resultados de execução
+
 │   └── outputs/        # Arquivos CSV com métricas
+
 ├── CMakeLists.txt      # Configuração de build
+
 ├── exec.sh             # Script de execução (POSIX)
+
 └── README.md           # Este arquivo
 
 ## Instruções para build
