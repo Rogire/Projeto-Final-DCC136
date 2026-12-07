@@ -69,3 +69,4 @@ Testing/
 
 #ouput files
 tests/outputs/*
+tests/graphs/*
